@@ -1,0 +1,48 @@
+@base = http://localhost:5000/api/courses
+
+### Create
+# @name create
+POST {{base}}
+Content-Type: application/json
+
+{
+  "title": "Node.js Bootcamp",
+  "description": "Build REST APIs with Express and MongoDB",
+  "instructorName": "Ahmed Ali",
+  "price": 499,
+  "category": "Web Development"
+}
+
+### Get all
+GET {{base}}
+
+### Filter by category
+GET {{base}}?category=Web Development
+
+### Get one
+@id = {{create.response.body.$._id}}
+GET {{base}}/{{id}}
+
+### Update
+PUT {{base}}/{{id}}
+Content-Type: application/json
+
+{
+  "price": 299,
+  "enrolledStudents": 15
+}
+
+### Delete
+DELETE {{base}}/{{id}}
+
+### Validation error (400)
+POST {{base}}
+Content-Type: application/json
+
+{
+  "title": "Incomplete course",
+  "price": -5
+}
+
+### Invalid id (400)
+GET {{base}}/123
