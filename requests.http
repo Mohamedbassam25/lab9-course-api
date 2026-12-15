@@ -8,7 +8,7 @@ Content-Type: application/json
 {
   "title": "Node.js Bootcamp",
   "description": "Build REST APIs with Express and MongoDB",
-  "instructorName": "Ahmed Ali",
+  "instructorName": "Hamdy Osama",
   "price": 499,
   "category": "Web Development"
 }
